@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#1d002b,#3b0a45);
+    color:white;
+    overflow:hidden;
+}
+
+/* LAYOUT PRINCIPAL */
+.container{
+    display:flex;
+    height:100vh;
+    align-items:center;
+    justify-content:center;
+    padding:40px;
+    box-sizing:border-box;
+}
+
+.left{ flex:1; text-align:center; }
+.right{ flex:1; text-align:center; }
+
+.foto{
+    width:220px;
+    height:220px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 0 25px #ff4da6;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-descubre{ background:white; margin-top:15px; }
+
+#si{
+    background:#ff4da6;
+    color:white;
+    position:relative;
+    z-index:2;
+}
+
+#no{
+    background:white;
+    position:absolute;
+}
+
+.botones{
+    position:relative;
+    width:300px;
+    height:120px;
+    margin:20px auto;
+}
+
+/* ESCENA FINAL */
+#escenaFinal{
+    display:none;
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: linear-gradient(135deg,#2e003e,#5a006e);
+    overflow:hidden;
+}
+
+/* CARTITAS */
+.carta{
+    position:absolute;
+    background:white;
+    color:#333;
+    padding:15px;
+    width:220px;
+    border-radius:12px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    opacity:0;
+    animation: aparecer 1s forwards;
+}
+
+@keyframes aparecer{
+    to{opacity:1;}
+}
+
+/* CARTA CENTRAL */
+.cartaCentral{
+    position:absolute;
+    top:40%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:#fff;
+    color:#5a006e;
+    padding:30px;
+    width:400px;
+    font-size:22px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 15px 30px rgba(0,0,0,0.4);
+    opacity:0;
+    animation: aparecer 2s forwards;
+}
+
+/* TE AMO */
+.teamo{
+    position:absolute;
+    bottom:15%;
+    width:100%;
+    text-align:center;
+    font-size:70px;
+    font-weight:bold;
+    color:#ff99ff;
+    opacity:0;
+    animation: zoom 3s forwards;
+}
+
+@keyframes zoom{
+    0%{transform:scale(0.5); opacity:0;}
+    100%{transform:scale(1); opacity:1;}
+}
+
+/* CORAZONES */
+.corazon{
+    position:absolute;
+    font-size:22px;
+    animation: subir 8s linear infinite;
+}
+
+@keyframes subir{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+
+/* ESTRELLAS */
+.estrella{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    box-shadow:0 0 10px white;
+    animation: caer 3s linear infinite;
+}
+
+@keyframes caer{
+    from{transform:translate(0,0);}
+    to{transform:translate(300px,300px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+<img src="{{ url_for('static', filename='foto.jpeg') }}" class="foto">
+</div>
+
+<div class="right">
+<h1 id="dedicatoria"></h1>
+<p>Desde el día que te conocí, algo cambió en mí...</p>
+<div id="dias"></div>
+
+<button class="btn-descubre" onclick="mostrarPregunta()">
+Descubre mi propuesta ✨
+</button>
+
+<div id="pregunta" style="display:none;">
+<h1>¿Quieres ser mi novia? 💕</h1>
+<div class="botones">
+<button id="si" onclick="acepto()">Sí 💖</button>
+<button id="no" onmouseover="mover()">No 😅</button>
+</div>
+</div>
+</div>
+</div>
+
+<div id="escenaFinal"></div>
+
+<audio id="musica" loop>
+<source src="{{ url_for('static', filename='musica.mp3') }}" type="audio/mpeg">
+</audio>
+
+<script>
+let nombre="Marcela"; // CAMBIA AQUI
+document.getElementById("dedicatoria").innerText=
+"Esta sorpresa es para ti, "+nombre+" 💖";
+
+// CONTADOR
+let fechaInicio=new Date("2024-12-04");
+let hoy=new Date();
+let dias=Math.floor((hoy-fechaInicio)/(1000*60*60*24));
+document.getElementById("dias").innerText=
+"Han pasado "+dias+" días desde que te conocí 💕";
+
+// INICIAR MUSICA
+function mostrarPregunta(){
+document.getElementById("pregunta").style.display="block";
+document.getElementById("musica").play();
+}
+
+// BOTON NO
+let escalaNo=1;
+let escalaSi=1;
+function mover(){
+const contenedor=document.querySelector(".botones");
+const botonNo=document.getElementById("no");
+const botonSi=document.getElementById("si");
+
+if(escalaNo>0.3){
+escalaNo-=0.1;
+botonNo.style.transform="scale("+escalaNo+")";
+}
+
+escalaSi+=0.05;
+botonSi.style.transform="scale("+escalaSi+")";
+
+const maxX=contenedor.clientWidth-botonNo.offsetWidth;
+const maxY=contenedor.clientHeight-botonNo.offsetHeight;
+botonNo.style.left=Math.random()*maxX+"px";
+botonNo.style.top=Math.random()*maxY+"px";
+}
+
+// ACEPTAR
+function acepto(){
+document.querySelector(".container").style.display="none";
+let escena=document.getElementById("escenaFinal");
+escena.style.display="block";
+
+let mensajes=[
+"Me haces sentir paz 💕",
+"Tu sonrisa ilumina mis días ✨",
+"Eres mi pensamiento favorito 😍",
+"Gracias por existir 💖",
+"Contigo todo es más bonito 🌸",
+"Prometo cuidarte siempre ❤️",
+"Eres mi casualidad perfecta 💫",
+"Mi lugar favorito es contigo 💞",
+"Quiero construir sueños a tu lado 💍",
+"Eres lo mejor que me pasó 💕",
+"Cada momento contigo vale oro ✨",
+"Tu abrazo es mi lugar seguro 🤍"
+];
+
+// CARTAS UNA POR UNA
+mensajes.forEach((m,i)=>{
+setTimeout(()=>{
+let carta=document.createElement("div");
+carta.className="carta";
+carta.innerText=m;
+carta.style.top=Math.random()*70+"%";
+carta.style.left=Math.random()*70+"%";
+escena.appendChild(carta);
+},i*800);
+});
+
+// CARTA CENTRAL
+setTimeout(()=>{
+let central=document.createElement("div");
+central.className="cartaCentral";
+central.innerText="¿Quieres escribir nuestra historia conmigo? 💍💖";
+escena.appendChild(central);
+},mensajes.length*800+1000);
+
+// TE AMO FINAL
+setTimeout(()=>{
+let teamo=document.createElement("div");
+teamo.className="teamo";
+teamo.innerText="TE AMO ❤️";
+escena.appendChild(teamo);
+},mensajes.length*800+4000);
+
+// CORAZONES
+setInterval(()=>{
+let corazon=document.createElement("div");
+corazon.className="corazon";
+corazon.innerText="💜";
+corazon.style.left=Math.random()*100+"%";
+escena.appendChild(corazon);
+setTimeout(()=>corazon.remove(),8000);
+},600);
+
+// ESTRELLAS
+setInterval(()=>{
+let estrella=document.createElement("div");
+estrella.className="estrella";
+estrella.style.top=Math.random()*50+"%";
+estrella.style.left=Math.random()*50+"%";
+escena.appendChild(estrella);
+setTimeout(()=>estrella.remove(),3000);
+},1200);
+}
+</script>
+
+</body>
+</html>
